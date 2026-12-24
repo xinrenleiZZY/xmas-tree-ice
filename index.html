@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#020712" />
+    <meta
+      name="description"
+      content="Cyber Ice Particle Christmas Tree — 冰蓝赛博松针圣诞树实时交互体验"
+    />
+    <title>Merry Christmas · Cyber Ice Tree</title>
+    <script type="module" crossorigin src="./assets/index-BnEZ10f4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DItiblFM.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="code-frame" id="code-frame" aria-hidden="true">
+        <canvas id="code-rain"></canvas>
+      </div>
+      <canvas id="scene" aria-label="可交互的冰蓝粒子圣诞树"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="hud hud-top">
+        <div class="brand" aria-label="项目标识">
+          <span class="brand-mark">✦</span>
+          <span class="brand-copy">
+            <strong>XMAS · 2026</strong>
+            <small id="render-label">CYBER ICE / PARTICLE RENDER</small>
+          </span>
+        </div>
+        <button class="replay-button" id="replay-button" type="button" aria-label="重播开场">
+          <span class="replay-dot"></span>
+          重播开场
+        </button>
+      </header>
+
+      <div class="intro-skip" id="intro-skip" aria-live="polite">
+        <span>点击任意处或按 Esc 跳过开场</span>
+        <i></i>
+      </div>
+
+      <div
+        class="gift-modal"
+        id="gift-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gift-modal-title"
+        hidden
+      >
+        <div class="gift-modal-backdrop" data-gift-close></div>
+        <section class="gift-modal-card">
+          <button
+            class="gift-modal-close"
+            id="gift-modal-close"
+            type="button"
+            aria-label="关闭礼物图片"
+          >
+            <span></span>
+            <span></span>
+          </button>
+          <div class="gift-modal-visual" id="gift-modal-visual">
+            <img id="gift-modal-image" alt="" hidden />
+            <div class="gift-modal-placeholder" id="gift-modal-placeholder">
+              <svg
+                class="gift-placeholder-icon"
+                viewBox="0 0 96 96"
+                aria-hidden="true"
+              >
+                <rect x="17" y="40" width="62" height="38" rx="4" />
+                <path d="M13 31h70v13H13z" />
+                <path d="M48 31v47" />
+                <path d="M48 31c-8-1-18-3-20-10 3-6 15-5 20 10Z" />
+                <path d="M48 31c8-1 18-3 20-10-3-6-15-5-20 10Z" />
+                <path d="M27 60c8 4 13 8 15 13M69 60c-8 4-13 8-15 13" />
+              </svg>
+              <strong>图片待上传</strong>
+              <small id="gift-modal-file">gift-01.jpg</small>
+            </div>
+            <div class="wish-modal-visual" id="wish-modal-visual" hidden>
+              <div class="wish-orb" id="wish-modal-orb">
+                <span class="wish-orb-highlight"></span>
+                <b id="wish-modal-number">01</b>
+              </div>
+              <small>MAKE A WISH · 圣诞星语</small>
+            </div>
+          </div>
+          <div class="gift-modal-copy">
+            <div class="gift-modal-meta">
+              <span id="gift-modal-index">GIFT 01 / 06</span>
+              <i></i>
+            </div>
+            <span class="gift-modal-subtitle" id="gift-modal-subtitle">
+              A LITTLE WINTER SURPRISE
+            </span>
+            <h2 id="gift-modal-title">第一份礼物</h2>
+            <p id="gift-modal-description">
+              这张礼物图片还在准备中，上传后会在这里出现。
+            </p>
+            <span class="gift-modal-note" id="gift-modal-note">
+              六份礼物 · 六份专属心意
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <div class="fallback" id="fallback" hidden>
+        <img id="fallback-image" src="./fallback-poster.png" alt="冰蓝粒子圣诞树静态海报" />
+        <div class="fallback-copy">
+          <span>✦</span>
+          <h2>Merry Christmas</h2>
+          <p>当前设备无法启动 WebGL2，已切换为静态海报。</p>
+          <button type="button" id="retry-button">重新尝试</button>
+        </div>
+      </div>
+
+      <div class="loading" id="loading" role="status" aria-live="polite">
+        <div class="loading-sigil">✦</div>
+        <p>正在点亮圣诞树</p>
+        <span>ASSEMBLING THE CYBER ICE TREE</span>
+      </div>
+
+      <div class="debug-panel" id="debug-panel" hidden></div>
+    </div>
+  </body>
+</html>
